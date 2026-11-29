@@ -59,7 +59,12 @@ class UserOut(BaseModel):
     created_at: datetime = Field(alias="createdAt")
 
 
+class UserSummary(BaseModel):
+    id: str
+    email: str
+
+
 class LoginResponse(BaseModel):
     token: str
     expires_in: int = Field(alias="expiresIn")
-    user: UserOut
+    user: UserSummary

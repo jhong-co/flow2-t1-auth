@@ -7,7 +7,7 @@ from backend.config import settings
 from backend.db import get_session
 from backend.models import User
 from backend.rate_limit import rate_limiter
-from backend.schemas import LoginRequest, LoginResponse, RegisterRequest, UserOut
+from backend.schemas import LoginRequest, LoginResponse, RegisterRequest, UserOut, UserSummary
 from backend.security import DUMMY_HASH, create_access_token, decode_access_token, hash_password, verify_password
 
 
@@ -50,8 +50,8 @@ def login(payload: LoginRequest, session: Session = Depends(get_session)) -> Log
     token = create_access_token(user.id)
     return LoginResponse(
         token=token,
-        expires_in=settings.token_expires_seconds,
-        user=UserOut.model_validate(user),
+        expiresIn=settings.token_expires_seconds,
+        user=UserSummary(id=user.id, email=user.email),
     )
 
 
